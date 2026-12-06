@@ -1,0 +1,17 @@
+html[dir="rtl"] {
+  --cnd-font: "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .stage h1 {
+  font-family: "Geeza Pro", "Noto Naskh Arabic", Tahoma, serif;
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+html[dir="rtl"] .stage .eyebrow { letter-spacing: normal; font-size: .9rem; }
+html[dir="rtl"] .screen-frame { direction: ltr; }
+html[dir="rtl"] .cnd-skip { left: auto; inset-inline-start: .75rem; }
+@media (max-width: 760px) {
+  html[dir="rtl"] .cnd-footer-inner p { text-align: start; }
+}
+/* Empty regions of the hit layer should pass clicks to Dog's canvas. */
+html[dir="rtl"] .hotspots { pointer-events: none; }
+html[dir="rtl"] .hotspot { pointer-events: auto; }
