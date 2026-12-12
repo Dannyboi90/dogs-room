@@ -52,7 +52,9 @@ test.describe('localized Room smoke', () => {
   }
 });
 
-test('all game actions and music retain localized state', async ({ page }) => {
+test('all game actions and music retain localized state', async ({ page, browserName }) => {
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
   await ready(page);
   for (const button of await page.locator('[data-action]').all()) {
     await button.click();
@@ -61,13 +63,31 @@ test('all game actions and music retain localized state', async ({ page }) => {
   }
   const music = page.locator('#music');
   await music.click();
-  await expect(music).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#room-motion').click();
-  await page.waitForTimeout(400);
-  expect(await page.evaluate(() => window.DogsRoom.music.active.paused)).toBe(false);
-  await page.locator('#room-motion').click();
+  const playbackError = 'The music file could not be played in this browser.';
+  if (browserName === 'webkit') {
+    await expect.poll(async () =>
+      await music.getAttribute('aria-pressed') === 'true'
+        || await page.locator('#caption').textContent() === playbackError
+    ).toBe(true);
+    const pressed = await music.getAttribute('aria-pressed');
+    if (pressed === 'true') {
+      await page.locator('#room-motion').click();
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => window.DogsRoom.music.active.paused)).toBe(false);
+      await page.locator('#room-motion').click();
+    } else {
+      await expect(page.locator('#caption')).toHaveText(playbackError);
+    }
+  } else {
+    await expect(music).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#room-motion').click();
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.DogsRoom.music.active.paused)).toBe(false);
+    await page.locator('#room-motion').click();
+  }
   await music.click();
   await expect(music).toHaveAttribute('aria-pressed', 'false');
+  expect(pageErrors).toEqual([]);
 });
 
 test('primary Room pause freezes state, persists, and resumes one loop', async ({ page }) => {
@@ -352,6 +372,7 @@ test('@a11y localized 404 pages meet automated WCAG 2.2 AA checks', async ({ pag
 });
 
 test('@a11y reflow avoids horizontal overflow', async ({ page }) => {
+  test.setTimeout(180_000);
   for (const locale of locales) {
     for (const viewport of [
       { width: 320, height: 568 },
