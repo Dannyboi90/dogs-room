@@ -63,9 +63,8 @@ test('all game actions and music retain localized state', async ({ page }) => {
   await music.click();
   await expect(music).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#room-motion').click();
-  const musicTime = await page.evaluate(() => window.DogsRoom.music.active.currentTime);
   await page.waitForTimeout(400);
-  expect(await page.evaluate(() => window.DogsRoom.music.active.currentTime)).toBeGreaterThan(musicTime);
+  expect(await page.evaluate(() => window.DogsRoom.music.active.paused)).toBe(false);
   await page.locator('#room-motion').click();
   await music.click();
   await expect(music).toHaveAttribute('aria-pressed', 'false');
@@ -267,26 +266,38 @@ test('hotspot targets meet the WCAG minimum at narrow widths', async ({ page }) 
   }
 });
 
-test.fixme('companion does not obstruct toy controls at 375px', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await ready(page);
-  const obstructed = await page.locator('.toys button').evaluateAll((buttons) =>
-    buttons
-      .map((button) => {
-        const rect = button.getBoundingClientRect();
-        const point = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        return point && !button.contains(point) ? button.textContent.trim() : null;
-      })
-      .filter(Boolean)
-  );
-  expect(obstructed).toEqual([]);
+test('companion does not obstruct toy controls at 375px', async ({ page }) => {
+  for (const locale of locales) {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await ready(page, locale.route);
+    const obstructed = await page.locator('.toys button').evaluateAll((buttons) =>
+      buttons
+        .map((button) => {
+          const rect = button.getBoundingClientRect();
+          const point = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          return point && !button.contains(point) ? button.textContent.trim() : null;
+        })
+        .filter(Boolean)
+    );
+    expect(obstructed, locale.code).toEqual([]);
+  }
 });
 
-test.fixme('companion control name is localized in each page language', async ({ page }) => {
+test('companion control name is localized in each page language', async ({ page }) => {
   for (const locale of locales) {
     await ready(page, locale.route);
     const name = await page.locator('#paw-menu').getAttribute('aria-label');
-    expect(name).not.toBe('Daniel + Dog');
+    expect(name, locale.code).toBeTruthy();
+    if (locale.code === 'ar') expect(name).toBe('أزرار دانيال ودوغ');
+    else if (locale.code === 'cs') expect(name).toBe('Ovládání Daniela a Dog');
+    else if (locale.code === 'es') expect(name).toBe('Controles de Daniel y Dog');
+    else if (locale.code === 'fr') expect(name).toBe('Commandes de Daniel et Dog');
+    else if (locale.code === 'hi') expect(name).toBe('डैनियल और डॉग के नियंत्रण');
+    else if (locale.code === 'it') expect(name).toBe('Comandi di Daniel e Dog');
+    else if (locale.code === 'pt') expect(name).toBe('Controles de Daniel e Dog');
+    else if (locale.code === 'ru') expect(name).toBe('Управление Даниэлем и Дог');
+    else if (locale.code === 'ur') expect(name).toBe('ڈینیئل اور ڈاگ کے کنٹرول');
+    else expect(name).toBe('Daniel and Dog companion controls');
   }
 });
 

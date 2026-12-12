@@ -170,8 +170,9 @@ The scene is 1920 x 1072. Dog runs on a simple queue of steps (walk, pose, jump,
 2. For anything bigger than a typo, create a branch and make the change.
 3. Run `npm test` and inspect the responsive screenshots or traces for failures.
 4. Keep `paw/play.js`, `paw/play.css` and shared chrome byte-synchronized with
-   their canonical source. Update `tests/shared-files.json` only with reviewed
-   canonical hashes.
+   their canonical source. Room’s companion currently comes from the
+   `dogs-atelier` commit named in `tests/shared-files.json`. Update that
+   manifest only after verifying the reviewed bytes with SHA-256.
 5. Commit with a message that says what changed, push, and open a pull request.
 6. Merge into `main` only when the quality workflow is green. The site updates
    automatically after that authorized merge.
