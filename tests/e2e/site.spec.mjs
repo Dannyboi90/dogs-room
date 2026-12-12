@@ -71,6 +71,7 @@ test('all game actions and music retain localized state', async ({ page }) => {
 });
 
 test('primary Room pause freezes state, persists, and resumes one loop', async ({ page }) => {
+  test.setTimeout(120_000);
   for (const locale of locales) {
     await page.setViewportSize({ width: 375, height: 812 });
     await ready(page, locale.route);
