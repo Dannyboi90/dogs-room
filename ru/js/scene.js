@@ -15,16 +15,29 @@ window.Scene = (function () {
   ];
 
   var images = {};
+  var failedImages = [];
   function loadImage(src) {
     return new Promise(function (resolve) {
       var img = new Image();
-      img.onload = function () { resolve(img); };
-      img.onerror = function () { resolve(null); };
+      var done = false;
+      var timer = setTimeout(function () { finish(null); }, 12000);
+      function finish(value) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        img.onload = null;
+        img.onerror = null;
+        if (!value) failedImages.push(new URL(src, document.baseURI).pathname);
+        resolve(value);
+      }
+      img.onload = function () { finish(img); };
+      img.onerror = function () { finish(null); };
       img.src = src;
     });
   }
 
   function load() {
+    failedImages.length = 0;
     var jobs = [
       loadImage('/assets/room.jpg').then(function (i) { images.room = i; }),
       loadImage('/assets/crayon-art.png').then(function (i) { images.crayon = i; })
@@ -32,7 +45,7 @@ window.Scene = (function () {
     SPRITES.forEach(function (name) {
       jobs.push(loadImage('/assets/sprites/' + name + '.png').then(function (i) { images[name] = i; }));
     });
-    return Promise.all(jobs).then(function () { return images; });
+    return Promise.all(jobs).then(function () { return { images: images, failed: failedImages.slice() }; });
   }
 
   // ---------- Where things are in the painting ----------
@@ -58,7 +71,7 @@ window.Scene = (function () {
     { id: 'blanket', label: "Плед на диване: пора помять лапками", rect: [1225, 595, 180, 115] },
     { id: 'laptop', label: "Ноутбук: Дог захватывает клавиатуру", rect: [915, 625, 135, 100] },
     { id: 'tv', label: "Телевизор: посмотреть на певца вместе с Дог", rect: [1585, 305, 300, 345] },
-    { id: 'cube', label: "Синий куб-домик: крыша теперь её", rect: [1548, 748, 285, 232] },
+    { id: 'cube', label: "Её синий домик: она занимает крышу", rect: [1548, 748, 285, 232] },
     { id: 'chair', label: "Обеденный стул: Дог взлетает наверх", rect: [1762, 520, 158, 552] }
   ];
 
@@ -165,10 +178,11 @@ window.Scene = (function () {
     return list;
   }
 
-  function drawProp(c, p, t) {
+  function drawProp(c, p, t, o) {
+    o = o || {};
     if (p === props.box || p === props.bag) {
       softShadow(c, p.x, p.y - 4, 100, 16, 0.3);
-      var wob = p.wobble > 0 ? Math.sin(t * 30) * 0.03 * Math.min(1, p.wobble) : 0;
+      var wob = !o.reduced && p.wobble > 0 ? Math.sin(t * 30) * 0.03 * Math.min(1, p.wobble) : 0;
       drawImg(c, p.img, p.x, p.y, p.s, false, wob);
     } else if (p === props.bows) {
       softShadow(c, p.x, p.y - 2, 50, 8, 0.25);
@@ -176,7 +190,7 @@ window.Scene = (function () {
       drawImg(c, 'bows', p.x - sc * 40, p.y - sc * 10, p.s, false, -sc * 0.4);
     } else if (p === props.sparkle) {
       softShadow(c, p.x, p.y, 26, 6, 0.3);
-      drawImg(c, 'sparkle', p.x, p.y, p.s, false, p.spin);
+      drawImg(c, 'sparkle', p.x, p.y, p.s, false, o.reduced ? 0 : p.spin);
     }
   }
 
@@ -185,7 +199,8 @@ window.Scene = (function () {
   }
 
   // Toys that dangle or are waved from above Dog
-  function drawAirToys(c, t) {
+  function drawAirToys(c, t, o) {
+    o = o || {};
     var m = props.mouse;
     if (m.on) {
       c.strokeStyle = 'rgba(120,90,60,0.8)';
@@ -194,12 +209,12 @@ window.Scene = (function () {
       c.moveTo(m.x, 0);
       c.lineTo(m.x, m.y - 150);
       c.stroke();
-      drawImg(c, 'mouse', m.x, m.y, m.s, false, Math.sin(t * 3) * 0.12);
+      drawImg(c, 'mouse', m.x, m.y, m.s, false, o.reduced ? 0 : Math.sin(t * 3) * 0.12);
     }
     var s = props.snake;
-    if (s.on) drawImg(c, 'snake_wand', s.x, s.y, s.s, false, Math.sin(t * 6) * 0.12);
+    if (s.on) drawImg(c, 'snake_wand', s.x, s.y, s.s, false, o.reduced ? 0 : Math.sin(t * 6) * 0.12);
     var r = props.ribbon;
-    if (r.on) drawImg(c, 'ribbon_wand', r.x, r.y, r.s, false, Math.sin(t * 5) * 0.18);
+    if (r.on) drawImg(c, 'ribbon_wand', r.x, r.y, r.s, false, o.reduced ? 0 : Math.sin(t * 5) * 0.18);
   }
 
   // ---------- Particles ----------

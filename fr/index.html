@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>La chambre de Dog | catnamed.dog</title>
-  <meta name="description" content="Une pièce douillette peinte à la main, où vit Dog, une chatte très poilue et très sûre de ses opinions.">
+  <meta name="description" content="Un salon douillet peint à la main où Dog, une chatte très poilue et très affirmée, vit sa vie.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="catnamed.dog">
+  <meta property="og:title" content="La chambre de Dog | catnamed.dog">
+  <meta property="og:description" content="Un salon douillet peint à la main où Dog, une chatte très poilue et très affirmée, vit sa vie.">
+  <meta property="og:url" content="https://room.catnamed.dog/fr/">
+  <meta property="og:image" content="https://room.catnamed.dog/assets/room.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La chambre de Dog | catnamed.dog">
+  <meta name="twitter:description" content="Un salon douillet peint à la main où Dog, une chatte très poilue et très affirmée, vit sa vie.">
+  <meta name="twitter:image" content="https://room.catnamed.dog/assets/room.jpg">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/site-chrome/site-chrome.css">
   <link rel="stylesheet" href="/styles.css">
@@ -23,12 +33,15 @@
         <h1>La chambre <span>de Dog</span></h1>
         <p class="sub">Un après-midi ensoleillé avec Dog</p>
       </div>
-      <button id="music" class="music" type="button" aria-pressed="false">Musique : désactivée</button>
+      <div class="room-controls">
+        <button id="music" class="music" type="button" aria-pressed="false">Musique : désactivée</button>
+        <button id="room-motion" class="music" type="button" data-label-pause="Mettre la chambre en pause" data-label-resume="Reprendre la chambre">Mettre la chambre en pause</button>
+      </div>
     </div>
 
     <div class="screen-frame">
       <canvas id="room" class="screen" width="1920" height="1072" role="img"
-        aria-label="Un salon peint à la main, par un après-midi ensoleillé. Près de la grande fenêtre sur le jardin, un arbre à chat. On voit aussi un parc rouge, un canapé bleu marine avec des couvertures, une table basse avec un ordinateur portable et un chemin de table arc-en-ciel, une télé où chante un musicien qui joue du oud, et une niche cubique bleue. C’est ici que Dog mène sa vie : une chatte au pelage fourni, crème et brun foncé, aux oreilles repliées et aux yeux bleus.">
+        aria-label="Un salon peint à la main, par un après-midi ensoleillé. Près de la grande fenêtre sur le jardin, un arbre à chat. On voit aussi un parc rouge, un canapé bleu marine avec des couvertures, une table basse avec un ordinateur portable et un chemin de table arc-en-ciel, une télé montrant un chanteur avec un oud et une maisonnette cubique bleue. C’est ici que Dog mène sa vie : une chatte au pelage fourni, crème et brun foncé, aux oreilles repliées et aux yeux bleus.">
         La chambre de Dog nécessite un navigateur compatible avec les canevas HTML.
       </canvas>
       <div id="hotspots" class="hotspots"></div>

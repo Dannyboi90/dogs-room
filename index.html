@@ -4,8 +4,18 @@
   <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Dog's Room | catnamed.dog</title>
+  <title>Dog’s Room | catnamed.dog</title>
   <meta name="description" content="A cozy hand-painted room starring Dog, a very fluffy cat with strong opinions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="catnamed.dog">
+  <meta property="og:title" content="Dog’s Room | catnamed.dog">
+  <meta property="og:description" content="A cozy hand-painted room starring Dog, a very fluffy cat with strong opinions.">
+  <meta property="og:url" content="https://room.catnamed.dog/">
+  <meta property="og:image" content="https://room.catnamed.dog/assets/room.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dog’s Room | catnamed.dog">
+  <meta name="twitter:description" content="A cozy hand-painted room starring Dog, a very fluffy cat with strong opinions.">
+  <meta name="twitter:image" content="https://room.catnamed.dog/assets/room.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="site-chrome/site-chrome.css">
   <link rel="stylesheet" href="styles.css">
@@ -20,10 +30,13 @@
     <div class="top">
       <div>
         <p class="eyebrow">A place of her own</p>
-        <h1>Dog's <span>Room</span></h1>
+        <h1>Dog’s <span>Room</span></h1>
         <p class="sub">A sunny afternoon with Dog</p>
       </div>
-      <button id="music" class="music" type="button" aria-pressed="false">Music: off</button>
+      <div class="room-controls">
+        <button id="music" class="music" type="button" aria-pressed="false">Music: off</button>
+        <button id="room-motion" class="music" type="button" data-label-pause="Pause Room" data-label-resume="Resume Room">Pause Room</button>
+      </div>
     </div>
 
     <div class="screen-frame">

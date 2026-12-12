@@ -1,0 +1,199 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { access, readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { alternateHrefs, locales } from '../fixtures/locales.mjs';
+
+const root = new URL('../../', import.meta.url);
+const read = (file) => readFile(new URL(file, root), 'utf8');
+const cspDirectives = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "media-src 'self'",
+  "font-src 'self'",
+  "connect-src 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-src 'none'",
+  "worker-src 'none'"
+];
+
+test('all ten localized routes have complete privacy-safe metadata', async () => {
+  for (const locale of locales) {
+    const html = await read(locale.file);
+    assert.match(html, new RegExp(`<html lang="${locale.lang}"(?:\\s|>)`));
+    if (locale.dir) assert.match(html, new RegExp(`<html lang="${locale.lang}" dir="${locale.dir}"`));
+    else assert.doesNotMatch(html, /<html[^>]* dir="rtl"/);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://room.catnamed.dog${locale.route}">`),
+      `${locale.file} has the wrong canonical URL`
+    );
+    assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
+    assert.match(html, /<canvas id="room" class="screen"[^>]* role="img"/s);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    assert.ok(title, `${locale.file} is missing title`);
+    assert.ok(description, `${locale.file} is missing description`);
+    assert.ok(html.includes(`<meta property="og:title" content="${title}">`));
+    assert.ok(html.includes(`<meta property="og:description" content="${description}">`));
+    assert.ok(html.includes(`<meta property="og:url" content="https://room.catnamed.dog${locale.route}">`));
+    assert.ok(html.includes(`<meta name="twitter:title" content="${title}">`));
+    assert.ok(html.includes(`<meta name="twitter:description" content="${description}">`));
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+
+    const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)?.[1];
+    assert.ok(csp, `${locale.file} is missing CSP`);
+    for (const directive of cspDirectives) assert.ok(csp.includes(directive), `${locale.file}: ${directive}`);
+
+    for (const [hreflang, href] of alternateHrefs) {
+      assert.ok(
+        html.includes(`<link rel="alternate" hreflang="${hreflang}" href="${href}">`),
+        `${locale.file} is missing ${hreflang}`
+      );
+    }
+
+    for (const action of ['pet', 'sparkle', 'mouse', 'snake', 'ribbon', 'bows', 'bag', 'box', 'dinner']) {
+      assert.match(html, new RegExp(`data-action="${action}"`), `${locale.file}: missing ${action}`);
+    }
+    assert.match(html, /id="room-motion"[^>]*data-label-pause="[^"]+"[^>]*data-label-resume="[^"]+"/);
+  }
+});
+
+test('robots.txt permits public crawling without listing providers or paths', async () => {
+  assert.equal((await read('robots.txt')).trim(), 'User-agent: *\nAllow: /');
+});
+
+test('localized pages reference existing local game, media, font, and companion assets', async () => {
+  for (const locale of locales) {
+    const html = await read(locale.file);
+    const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+    for (const reference of references.filter((value) => !value.startsWith('https://') && !value.startsWith('#'))) {
+      const target = new URL(reference.split('?')[0].replace(/^\//, ''), root);
+      await assert.doesNotReject(() => access(target), `${locale.file}: ${reference}`);
+    }
+  }
+});
+
+test('game scripts cannot upload, fetch, beacon, or open a remote connection', async () => {
+  const files = [
+    'js/game.js',
+    'js/scene.js',
+    'js/dog.js',
+    ...locales.filter(({ code }) => code !== 'en').flatMap(({ code }) => [`${code}/js/game.js`, `${code}/js/scene.js`])
+  ];
+  for (const file of files) {
+    const source = await read(file);
+    for (const forbidden of [
+      /\bfetch\s*\(/,
+      /\bXMLHttpRequest\b/,
+      /\bsendBeacon\s*\(/,
+      /\bWebSocket\s*\(/,
+      /\bFormData\s*\(/
+    ]) {
+      assert.doesNotMatch(source, forbidden, `${file} contains ${forbidden}`);
+    }
+  }
+});
+
+test('all painted assets referenced by Scene exist', async () => {
+  const scene = await read('js/scene.js');
+  const spriteBlock = scene.match(/var SPRITES = \[([\s\S]*?)\];/)?.[1];
+  assert.ok(spriteBlock, 'Scene sprite manifest not found');
+  const spriteNames = [...spriteBlock.matchAll(/'([a-z_]+)'/g)].map((match) => match[1]);
+  const required = [
+    'assets/room.jpg',
+    'assets/crayon-art.png',
+    "assets/audio/Dog's Afternoon.mp3",
+    ...spriteNames.map((name) => `assets/sprites/${name}.png`)
+  ];
+  for (const file of required) await assert.doesNotReject(() => access(new URL(file, root)), file);
+});
+
+test('reviewed localized game copy keeps the intended meaning', async () => {
+  const [hindi, czech, russian, portuguese] = await Promise.all([
+    read('hi/js/game.js'),
+    read('cs/js/game.js'),
+    read('ru/js/scene.js'),
+    read('pt/js/game.js')
+  ]);
+  assert.match(hindi, /pet: \["घुर्रर्र…"/);
+  assert.doesNotMatch(hindi, /घर्रर्र|घर्र-घर्र/);
+  assert.match(hindi, /उसे ज़ूमीज़ आ गई!/);
+  assert.match(hindi, /डॉल्फ़िन की तरह उछल रही है!/);
+  assert.match(hindi, /सबसे ज़ोरदार और सबसे ख़ुशनुमा चबाना/);
+  assert.match(czech, /Laf, laf, laf\. Vodu má ráda\./);
+  assert.match(russian, /Её синий домик: она занимает крышу/);
+  assert.match(portuguese, /Uma sacola de papel! Hora de investigar\./);
+  assert.match(portuguese, /Ela sai, majestosa\./);
+});
+
+test('404 localization keeps the approved canonical copy', async () => {
+  const script = await read('js/404.js');
+  const requiredCopy = [
+    'Page not found | catnamed.dog',
+    'This page wandered off.',
+    'الصفحة ما لقيناها | catnamed.dog',
+    'هالصفحة سرحت.',
+    'Stránka nenalezena | catnamed.dog',
+    'Tahle stránka se zatoulala.',
+    'Página no encontrada | catnamed.dog',
+    'Esta página se ha escapado.',
+    'Page introuvable | catnamed.dog',
+    'Cette page a filé.',
+    'पन्ना नहीं मिला | catnamed.dog',
+    'यह पन्ना कहीं चला गया।',
+    'Pagina non trovata | catnamed.dog',
+    'Questa pagina se n’è andata in giro.',
+    'Página não encontrada | catnamed.dog',
+    'Esta página saiu por aí.',
+    'Страница не найдена | catnamed.dog',
+    'Эта страница куда-то ушла.',
+    'صفحہ نہیں ملا | catnamed.dog',
+    'یہ صفحہ کہیں نکل گیا ہے۔'
+  ];
+  for (const copy of requiredCopy) assert.ok(script.includes(copy), copy);
+  assert.match(script, /code === 'ar' \|\| code === 'ur' \? 'rtl' : 'ltr'/);
+});
+
+test('shared files match the checked-in synchronization manifest', async () => {
+  const manifestPath = process.env.CND_SHARED_HASH_MANIFEST || new URL('../shared-files.json', import.meta.url);
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  for (const [file, expected] of Object.entries(manifest.files || {})) {
+    const bytes = await readFile(new URL(file, root));
+    const actual = createHash('sha256').update(bytes).digest('hex');
+    assert.equal(actual, expected, file);
+  }
+});
+
+test('Arabic wordmark uses the accessibility-cleared localized label', async () => {
+  const html = await read('ar/index.html');
+  assert.match(html, /class="cnd-wordmark"[^>]*aria-label="الصفحة الرئيسية لموقع catnamed\.dog"/);
+});
+
+test('HTML copy reflects the approved locale review', async () => {
+  const [arabic, czech, english, french, italian, portuguese, russian, urdu] = await Promise.all([
+    read('ar/index.html'),
+    read('cs/index.html'),
+    read('index.html'),
+    read('fr/index.html'),
+    read('it/index.html'),
+    read('pt/index.html'),
+    read('ru/index.html'),
+    read('ur/index.html')
+  ]);
+  assert.match(arabic, /غرفة مرسومة باليد مع دوغ، بسّة منفوشة ولها رأي في كل شي/);
+  assert.match(czech, />Prut se stuhami</);
+  assert.match(english, /<title>Dog’s Room \| catnamed\.dog<\/title>/);
+  assert.match(french, /Un salon douillet peint à la main/);
+  assert.match(french, /maisonnette cubique bleue/);
+  assert.match(italian, />Inizio</);
+  assert.match(portuguese, /gata bem peluda e cheia de personalidade/);
+  assert.match(portuguese, />Sacola de papel</);
+  assert.match(russian, /синий домик для кошки/);
+  assert.match(russian, /с очень пушистой кошкой Дог/);
+  assert.match(urdu, /کینوس کو سپورٹ کرے/);
+});

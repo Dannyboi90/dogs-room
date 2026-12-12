@@ -104,6 +104,13 @@ button:focus-visible {
 
 .music:hover { border-color: var(--accent); }
 
+.room-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .music[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
@@ -136,6 +143,8 @@ button:focus-visible {
 
 .hotspot {
   position: absolute;
+  min-width: 24px;
+  min-height: 24px;
   background: transparent;
   border: 0;
   border-radius: 14px;
@@ -176,16 +185,26 @@ button:focus-visible {
   margin-bottom: 12px;
 }
 
-.toys button {
+.toys button,
+.toys a {
+  display: inline-flex;
+  align-items: center;
   border: 1.5px solid var(--chip-border);
   background: var(--chip);
   color: var(--ink);
   border-radius: 999px;
   padding: 8px 14px;
   min-height: 44px;
+  text-decoration: none;
 }
 
-.toys button:hover { border-color: var(--accent); }
+.toys button:hover,
+.toys a:hover { border-color: var(--accent); }
+
+.toys a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
 
 .toys button[data-action="pet"] {
   background: var(--chip-pet);
@@ -217,4 +236,5 @@ button:focus-visible {
     flex-direction: column;
     gap: 12px;
   }
+  .room-controls { width: 100%; justify-content: flex-start; }
 }

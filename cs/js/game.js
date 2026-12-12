@@ -21,6 +21,16 @@
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotion);
   else if (motionQuery.addListener) motionQuery.addListener(onMotion);
 
+  var roomState = { paused: false, frames: 0 };
+  var roomMotionButton = document.getElementById('room-motion');
+  var ROOM_PAUSE_KEY = 'dogs-room:room-paused:v1';
+  try { roomState.paused = localStorage.getItem(ROOM_PAUSE_KEY) === 'true'; } catch (e) {}
+  function syncRoomMotionButton() {
+    roomMotionButton.textContent = roomState.paused
+      ? roomMotionButton.getAttribute('data-label-resume')
+      : roomMotionButton.getAttribute('data-label-pause');
+  }
+
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -35,7 +45,7 @@
     wake: ["Pořádné protažení. Šlofík u konce.", "Probouzí se a protahuje od hlavy až k ocasu."],
     tv: ["Dog kouká na zpěváka a světla.", "Na oud z první řady.", "Představení se jí líbí."],
     toWater: ["Čas se napít."],
-    drink: ["Chlemst, chlemst, chlemst. Vodu ona ráda.", "Pitný režim bere velice vážně."],
+    drink: ["Laf, laf, laf. Vodu má ráda.", "Pitný režim bere velice vážně."],
     groom: ["Trocha péče o srst. Bez jediného chloupku mimo.", "Důkladné olizování tlapky."],
     stretch: ["Velké protažení.", "Protahuje se od čumáčku po konec ocasu."],
     knead: ["Hněte měkkou deku. Zadělává na sušenky.", "Peče se."],
@@ -395,13 +405,13 @@
     var sp = P.sparkle;
     if (sp.on && sp.vx) {
       sp.x += sp.vx * dt;
-      sp.spin += sp.vx * dt / 25;
+      if (!reduced) sp.spin += sp.vx * dt / 25;
       var f = 560 * dt;
       sp.vx = Math.abs(sp.vx) <= f ? 0 : sp.vx - Math.sign(sp.vx) * f;
       sp.x = clamp(sp.x, MIN_X - 40, MAX_X + 120);
     }
-    if (P.mouse.on) P.mouse.y = 690 + Math.sin(t * (reduced ? 0.5 : 2.2)) * 45;
-    if (P.snake.on) { P.snake.x = 1000 + Math.sin(t * (reduced ? 0.3 : 1.2)) * 360; P.snake.y = 1060; }
+    if (P.mouse.on) P.mouse.y = reduced ? 690 : 690 + Math.sin(t * 2.2) * 45;
+    if (P.snake.on) { P.snake.x = reduced ? 1000 : 1000 + Math.sin(t * 1.2) * 360; P.snake.y = 1060; }
     if (P.bows.scattering) P.bows.scatter = Math.min(1, P.bows.scatter + dt * 3);
     [P.bag, P.box].forEach(function (b) { if (b.wobble > 0) b.wobble = Math.max(0, b.wobble - dt); });
 
@@ -459,6 +469,7 @@
   // ---------- Music: off by default, seamless loop ----------
 
   var music = { on: false, a: null, b: null, active: null, fading: false };
+  var musicTimer = null;
   var MUSIC_SRC = '/assets/audio/' + encodeURIComponent("Dog's Afternoon.mp3");
   var LOOP_START = 5, FADE = 4, VOL = 0.5;
 
@@ -493,6 +504,15 @@
     }
   }
 
+  function startMusicTimer() {
+    if (musicTimer === null) musicTimer = setInterval(musicTick, 50);
+  }
+
+  function stopMusicTimer() {
+    if (musicTimer !== null) clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
   function setMusic(on) {
     var btn = document.getElementById('music');
     if (on) {
@@ -500,14 +520,17 @@
       music.on = true;
       music.active.volume = VOL;
       music.active.play().then(function () {
+        startMusicTimer();
         btn.setAttribute('aria-pressed', 'true');
         btn.textContent = "Hudba: zapnuto";
       }).catch(function () {
         music.on = false;
+        stopMusicTimer();
         say("V tomto prohlížeči se hudbu nepodařilo přehrát.");
       });
     } else {
       music.on = false;
+      stopMusicTimer();
       [music.a, music.b].forEach(function (el) { if (el) el.pause(); });
       btn.setAttribute('aria-pressed', 'false');
       btn.textContent = "Hudba: vypnuto";
@@ -548,12 +571,16 @@
   });
   document.getElementById('music').addEventListener('click', function () { setMusic(!music.on); });
 
-  canvas.addEventListener('click', function (e) {
+  function petAtPoint(e) {
     var r = canvas.getBoundingClientRect();
     var x = (e.clientX - r.left) / r.width * W;
     var y = (e.clientY - r.top) / r.height * H;
     var b = DogSprite.bounds(dog);
     if (b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) pet();
+  }
+  canvas.addEventListener('click', petAtPoint);
+  document.getElementById('hotspots').addEventListener('click', function (e) {
+    if (e.target === e.currentTarget) petAtPoint(e);
   });
 
   // ---------- Loop ----------
@@ -567,31 +594,61 @@
     items.sort(function (a, b) { return a.y - b.y; });
     items.forEach(function (it) {
       if (it.dog) DogSprite.draw(ctx, dog, t, reduced);
-      else Scene.drawProp(ctx, it.prop, t);
+      else Scene.drawProp(ctx, it.prop, t, { reduced: reduced });
     });
-    Scene.drawAirToys(ctx, t);
+    Scene.drawAirToys(ctx, t, { reduced: reduced });
     Scene.drawLight(ctx, t, { reduced: reduced });
     Scene.drawParticles(ctx);
   }
 
   var last = null;
+  var frameId = null;
+  function queueFrame() {
+    if (frameId === null && !document.hidden && !roomState.paused) frameId = requestAnimationFrame(frame);
+  }
   function frame(now) {
+    frameId = null;
+    if (document.hidden || roomState.paused) { last = null; return; }
+    roomState.frames += 1;
     var t = now / 1000;
     var dt = last === null ? 0 : Math.min(0.05, t - last);
     last = t;
     update(dt, t);
-    musicTick();
     render(t);
-    requestAnimationFrame(frame);
+    queueFrame();
   }
-
-  say("Načítá se pokoj Dog…");
-  Scene.load().then(function () {
-    buildHotspots();
-    say("Dog si prohlíží své království.");
-    dog.queue = [pose('sit', 3)];
-    requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+      last = null;
+    } else queueFrame();
+  });
+  syncRoomMotionButton();
+  roomMotionButton.addEventListener('click', function () {
+    roomState.paused = !roomState.paused;
+    if (roomState.paused && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+      last = null;
+    } else if (!roomState.paused) last = null;
+    try { localStorage.setItem(ROOM_PAUSE_KEY, String(roomState.paused)); } catch (e) {}
+    syncRoomMotionButton();
+    if (roomState.paused) render(performance.now() / 1000);
+    else queueFrame();
   });
 
-  window.DogsRoom = { dog: dog, props: P, interrupt: interrupt, actions: actions, pet: pet };
+  var load = { complete: false, failed: [] };
+  say("Načítá se pokoj Dog…");
+  Scene.load().then(function (result) {
+    load.complete = true;
+    load.failed = result.failed.slice();
+    buildHotspots();
+    say(load.failed.length ? "Část obrázků pokoje se nepodařilo načíst. Ostatní prvky stále fungují." : "Dog si prohlíží své království.");
+    dog.queue = [pose('sit', 3)];
+    if (roomState.paused) render(0);
+    else queueFrame();
+  });
+
+  window.DogsRoom = { dog: dog, props: P, interrupt: interrupt, actions: actions, pet: pet, load: load, motion: roomState, music: music };
 })();

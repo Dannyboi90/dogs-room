@@ -1,0 +1,18 @@
+{
+  "name": "dogs-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/server.mjs",
+    "test": "npm run test:static && npm run test:e2e",
+    "test:static": "node --test tests/static/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:smoke": "playwright test tests/e2e/site.spec.mjs --grep smoke"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.66.0"
+  }
+}

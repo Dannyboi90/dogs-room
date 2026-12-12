@@ -6,6 +6,16 @@
   <meta name="color-scheme" content="light dark">
   <title>ڈاگ کا کمرہ | catnamed.dog</title>
   <meta name="description" content="ہاتھ سے رنگا ایک آرام دہ کمرہ، جس کی مرکزی کردار ڈاگ ہے: بہت گھنے بالوں والی بلی، اور ہر بات پر اس کی اپنی رائے ہے۔">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="catnamed.dog">
+  <meta property="og:title" content="ڈاگ کا کمرہ | catnamed.dog">
+  <meta property="og:description" content="ہاتھ سے رنگا ایک آرام دہ کمرہ، جس کی مرکزی کردار ڈاگ ہے: بہت گھنے بالوں والی بلی، اور ہر بات پر اس کی اپنی رائے ہے۔">
+  <meta property="og:url" content="https://room.catnamed.dog/ur/">
+  <meta property="og:image" content="https://room.catnamed.dog/assets/room.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ڈاگ کا کمرہ | catnamed.dog">
+  <meta name="twitter:description" content="ہاتھ سے رنگا ایک آرام دہ کمرہ، جس کی مرکزی کردار ڈاگ ہے: بہت گھنے بالوں والی بلی، اور ہر بات پر اس کی اپنی رائے ہے۔">
+  <meta name="twitter:image" content="https://room.catnamed.dog/assets/room.jpg">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/site-chrome/site-chrome.css">
   <link rel="stylesheet" href="/styles.css">
@@ -23,13 +33,16 @@
         <h1>ڈاگ کا <span>کمرہ</span></h1>
         <p class="sub">ڈاگ کے ساتھ دھوپ بھری دوپہر</p>
       </div>
-      <button id="music" class="music" type="button" aria-pressed="false">موسیقی: بند</button>
+      <div class="room-controls">
+        <button id="music" class="music" type="button" aria-pressed="false">موسیقی: بند</button>
+        <button id="room-motion" class="music" type="button" data-label-pause="کمرہ روکیں" data-label-resume="کمرہ جاری رکھیں">کمرہ روکیں</button>
+      </div>
     </div>
 
     <div class="screen-frame">
       <canvas id="room" class="screen" width="1920" height="1072" role="img"
         aria-label="دھوپ بھری دوپہر میں ہاتھ سے رنگی گئی بیٹھک۔ باغ والی بڑی کھڑکی کے پاس بلی کا چڑھنے والا درخت ہے، ساتھ میں سرخ کھیلنے کا باڑا، نرم کمبلوں والا گہرا نیلا صوفہ اور کافی ٹیبل ہے، جس پر لیپ ٹاپ اور قوسِ قزح رنگ کا رومال بچھا ہے۔ ٹی وی پر ایک گلوکار عود لیے ہے، اور بلی کا ایک نیلا چوکور گھر بھی ہے۔ ڈاگ، کریم اور گہرے بھورے رنگ کی گھنے بالوں والی نیلی آنکھوں اور مڑے کانوں والی بلی، یہیں رہتی ہے۔">
-        ڈاگ کے کمرے کے لیے ایسا براؤزر چاہیے جو کینوس چلا سکے۔
+        ڈاگ کے کمرے کے لیے ایسا براؤزر درکار ہے جو کینوس کو سپورٹ کرے۔
       </canvas>
       <div id="hotspots" class="hotspots"></div>
       <div class="paper" aria-hidden="true"></div>
