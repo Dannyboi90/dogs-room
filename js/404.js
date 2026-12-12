@@ -4,7 +4,10 @@
   var copies = {
     en: {
       lang: 'en',
-      skip: 'Skip to page content',
+      skip: "Skip to Dog's Room",
+      wordmarkLabel: 'catnamed.dog home',
+      footer: 'A personal home for Dog, AI curiosity, and small experiments.',
+      owner: 'Made by Daniel, for Dog.',
       title: 'Page not found | catnamed.dog',
       heading: 'Page not found',
       intro: 'This page wandered off.',
@@ -18,7 +21,10 @@
     },
     ar: {
       lang: 'ar-SA',
-      skip: 'انتقلوا إلى محتوى الصفحة',
+      skip: 'تخطّ إلى غرفة دوغ',
+      wordmarkLabel: 'الصفحة الرئيسية لموقع catnamed.dog',
+      footer: 'ركن دوغ على النت، فيه سوالف وذكاء اصطناعي وتجارب صغيرة.',
+      owner: 'من دانيال، لدوغ.',
       title: 'الصفحة ما لقيناها | catnamed.dog',
       heading: 'الصفحة ما لقيناها',
       intro: 'هالصفحة سرحت.',
@@ -32,7 +38,10 @@
     },
     cs: {
       lang: 'cs-CZ',
-      skip: 'Přejít na obsah stránky',
+      skip: 'Přeskočit do pokoje Dog',
+      wordmarkLabel: 'Domů na catnamed.dog',
+      footer: 'Domov pro Dog, hrátky s AI a malé pokusy.',
+      owner: 'Daniel vytvořil pro Dog.',
       title: 'Stránka nenalezena | catnamed.dog',
       heading: 'Stránka nenalezena',
       intro: 'Tahle stránka se zatoulala.',
@@ -46,7 +55,10 @@
     },
     es: {
       lang: 'es-ES',
-      skip: 'Saltar al contenido de la página',
+      skip: 'Saltar a la habitación de Dog',
+      wordmarkLabel: 'Inicio de catnamed.dog',
+      footer: 'Un rinconcico para Dog, la curiosidad por la IA y algún que otro experimento.',
+      owner: 'Hecho por Daniel, para Dog.',
       title: 'Página no encontrada | catnamed.dog',
       heading: 'Página no encontrada',
       intro: 'Esta página se ha escapado.',
@@ -60,7 +72,10 @@
     },
     fr: {
       lang: 'fr-FR',
-      skip: 'Aller au contenu de la page',
+      skip: 'Aller à la chambre de Dog',
+      wordmarkLabel: 'Accueil de catnamed.dog',
+      footer: 'Un petit chez-soi pour Dog, les curiosités de l’IA et quelques expériences.',
+      owner: 'Par Daniel, pour Dog.',
       title: 'Page introuvable | catnamed.dog',
       heading: 'Page introuvable',
       intro: 'Cette page a filé.',
@@ -74,7 +89,10 @@
     },
     hi: {
       lang: 'hi-IN',
-      skip: 'सीधे पन्ने के मुख्य भाग में जाएँ',
+      skip: 'सीधे डॉग के कमरे में जाएँ',
+      wordmarkLabel: 'catnamed.dog का मुख्य पन्ना',
+      footer: 'डॉग का अपना ठिकाना, एआई की जिज्ञासा और छोटे-छोटे प्रयोग।',
+      owner: 'डैनियल ने बनाया, डॉग के लिए।',
       title: 'पन्ना नहीं मिला | catnamed.dog',
       heading: 'पन्ना नहीं मिला',
       intro: 'यह पन्ना कहीं चला गया।',
@@ -88,7 +106,10 @@
     },
     it: {
       lang: 'it-IT',
-      skip: 'Vai al contenuto della pagina',
+      skip: 'Vai alla stanza di Dog',
+      wordmarkLabel: 'Pagina iniziale di catnamed.dog',
+      footer: 'Una casa tutta per Dog, per la curiosità sull’IA e per qualche piccolo esperimento.',
+      owner: 'Fatto da Daniel, per Dog.',
       title: 'Pagina non trovata | catnamed.dog',
       heading: 'Pagina non trovata',
       intro: 'Questa pagina se n’è andata in giro.',
@@ -102,7 +123,10 @@
     },
     pt: {
       lang: 'pt-BR',
-      skip: 'Ir para o conteúdo da página',
+      skip: 'Ir para o quarto da Dog',
+      wordmarkLabel: 'Página inicial de catnamed.dog',
+      footer: 'Uma casa para a Dog, para a curiosidade sobre IA e para uns pequenos experimentos.',
+      owner: 'Feito pelo Daniel, para a Dog.',
       title: 'Página não encontrada | catnamed.dog',
       heading: 'Página não encontrada',
       intro: 'Esta página saiu por aí.',
@@ -116,7 +140,10 @@
     },
     ru: {
       lang: 'ru-RU',
-      skip: 'Перейти к содержимому страницы',
+      skip: 'Перейти к комнате Дог',
+      wordmarkLabel: 'Главная страница catnamed.dog',
+      footer: 'Личный уголок для Дог, любопытства к ИИ и небольших экспериментов.',
+      owner: 'Сделано Дэниелом для Дог.',
       title: 'Страница не найдена | catnamed.dog',
       heading: 'Страница не найдена',
       intro: 'Эта страница куда-то ушла.',
@@ -130,7 +157,10 @@
     },
     ur: {
       lang: 'ur-PK',
-      skip: 'صفحے کے مواد پر جائیں',
+      skip: 'ڈاگ کے کمرے پر جائیں',
+      wordmarkLabel: 'catnamed.dog کا ابتدائی صفحہ',
+      footer: 'ڈاگ، مصنوعی ذہانت کے بارے میں تجسس، اور چھوٹے موٹے تجربوں کا اپنا ایک گھر۔',
+      owner: 'دانیال نے بنایا، ڈاگ کے لیے۔',
       title: 'صفحہ نہیں ملا | catnamed.dog',
       heading: 'صفحہ نہیں ملا',
       intro: 'یہ صفحہ کہیں نکل گیا ہے۔',
@@ -160,8 +190,14 @@
   skip.lang = copy.lang;
   document.querySelectorAll('.cnd-wordmark').forEach(function (wordmark) {
     wordmark.href = copy.homeHref;
-    wordmark.setAttribute('aria-label', copy.home + ' — catnamed.dog');
+    wordmark.setAttribute('aria-label', copy.wordmarkLabel);
   });
+  var footer = document.getElementById('not-found-footer');
+  var owner = document.getElementById('not-found-owner');
+  footer.textContent = copy.footer;
+  footer.lang = copy.lang;
+  owner.textContent = copy.owner;
+  owner.lang = copy.lang;
 
   [['not-found-home', 'home', 'homeHref'], ['not-found-dog', 'dog', 'dogHref'], ['not-found-room', 'room', 'roomHref']].forEach(function (item) {
     var link = document.getElementById(item[0]);

@@ -159,6 +159,28 @@ test('404 localization keeps the approved canonical copy', async () => {
   assert.match(script, /code === 'ar' \|\| code === 'ur' \? 'rtl' : 'ltr'/);
 });
 
+test('404 chrome strings exactly match each Room locale page', async () => {
+  for (const locale of locales) {
+    const html = await read(locale.file);
+    assert.ok(
+      html.includes(`class="cnd-skip" href="#main-content">${locale.skip}</a>`),
+      `${locale.file}: skip link`
+    );
+    assert.ok(
+      html.includes(`aria-label="${locale.wordmarkLabel}"`),
+      `${locale.file}: wordmark label`
+    );
+    assert.ok(html.includes(`<p>${locale.footer}</p>`), `${locale.file}: footer`);
+    assert.ok(html.includes(`<span>${locale.owner}</span>`), `${locale.file}: owner`);
+
+    const script = await read('js/404.js');
+    assert.ok(script.includes(`skip: '${locale.skip}'`) || script.includes(`skip: "${locale.skip}"`));
+    assert.ok(script.includes(`wordmarkLabel: '${locale.wordmarkLabel}'`) || script.includes(`wordmarkLabel: "${locale.wordmarkLabel}"`));
+    assert.ok(script.includes(`footer: '${locale.footer}'`) || script.includes(`footer: "${locale.footer}"`));
+    assert.ok(script.includes(`owner: '${locale.owner}'`) || script.includes(`owner: "${locale.owner}"`));
+  }
+});
+
 test('shared files match the checked-in synchronization manifest', async () => {
   const manifestPath = process.env.CND_SHARED_HASH_MANIFEST || new URL('../shared-files.json', import.meta.url);
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));

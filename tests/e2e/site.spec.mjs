@@ -176,21 +176,48 @@ test('the page keeps every runtime request same-origin', async ({ page }) => {
 });
 
 test('localized 404 routes retain status, copy, direction, and return links', async ({ page }) => {
+  const englishChrome = [
+    "Skip to Dog's Room",
+    'catnamed.dog home',
+    'Page not found',
+    'This page wandered off.',
+    'Dog is probably sitting on it. The address may be mistyped, or the page may have moved.',
+    'Back to the homepage',
+    'Meet Dog',
+    "Dog's Room",
+    'A personal home for Dog, AI curiosity, and small experiments.',
+    'Made by Daniel, for Dog.'
+  ];
   for (const locale of locales) {
     const missing = locale.route === '/' ? '/missing-room-page' : `${locale.route}missing-room-page`;
     const response = await page.goto(missing);
     expect(response?.status(), locale.code).toBe(404);
     await expect(page.locator('#not-found-heading')).toHaveText(locale.notFound);
+    await expect(page).toHaveTitle(`${locale.notFound} | catnamed.dog`);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
     await expect(page.locator('html')).toHaveAttribute('dir', locale.dir || 'ltr');
+    await expect(page.locator('.cnd-skip')).toHaveText(locale.skip);
+    await expect(page.locator('#not-found-footer')).toHaveText(locale.footer);
+    await expect(page.locator('#not-found-owner')).toHaveText(locale.owner);
+    for (const wordmark of await page.locator('.cnd-wordmark').all()) {
+      await expect(wordmark).toHaveAttribute('aria-label', locale.wordmarkLabel);
+    }
     await expect(page.locator('#not-found-room')).toHaveAttribute('href', `https://room.catnamed.dog${locale.route}`);
     await expect(page.locator('#not-found-home')).toHaveAttribute('href', `https://catnamed.dog${locale.route}`);
+    await expect(page.locator('#not-found-dog')).toHaveAttribute('href', `https://catnamed.dog${locale.route}dog/`);
+    const bodyText = await page.locator('body').innerText();
+    if (locale.code !== 'en') {
+      for (const leaked of englishChrome) expect(bodyText, `${locale.code}: ${leaked}`).not.toContain(leaked);
+    }
   }
 
   const response = await page.goto('/de/unknown-room-page');
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#not-found-heading')).toHaveText('Page not found');
+  await expect(page.locator('.cnd-skip')).toHaveText(locales[0].skip);
+  await expect(page.locator('#not-found-footer')).toHaveText(locales[0].footer);
+  await expect(page.locator('#not-found-owner')).toHaveText(locales[0].owner);
 });
 
 test('the Room loop stops on the visibility event and resumes once', async ({ page }) => {
