@@ -33,7 +33,7 @@ test.describe('localized Room smoke', () => {
         const bounds = DogSprite.bounds(window.DogsRoom.dog);
         const rect = canvas.getBoundingClientRect();
         const dogY = rect.top + ((bounds.y + bounds.h / 2) / canvas.height) * rect.height;
-        window.scrollBy(0, dogY - innerHeight / 2);
+        document.body.scrollBy(0, dogY - document.body.clientHeight / 2);
       });
       await page.waitForTimeout(50);
       const point = await page.evaluate(() => {
@@ -318,11 +318,22 @@ test('companion does not obstruct toy controls at 375px', async ({ page }) => {
   for (const locale of locales) {
     await page.setViewportSize({ width: 375, height: 812 });
     await ready(page, locale.route);
-    const obstructed = await page.locator('.toys button').evaluateAll((buttons) =>
+    const controls = page.locator('.toys button');
+    for (const control of await controls.all()) {
+      await control.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const reachable = await control.evaluate(button => {
+        const r=button.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+        return y < document.body.getBoundingClientRect().bottom && button.contains(document.elementFromPoint(x,y));
+      });
+      expect(reachable, locale.code+' '+await control.innerText()).toBe(true);
+    }
+    const obstructed = await controls.evaluateAll((buttons) =>
       buttons
         .map((button) => {
           const rect = button.getBoundingClientRect();
-          const point = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          const y=rect.top+rect.height/2;
+          if(y>=document.body.getBoundingClientRect().bottom||y<0)return null;
+          const point = document.elementFromPoint(rect.left + rect.width / 2, y);
           return point && !button.contains(point) ? button.textContent.trim() : null;
         })
         .filter(Boolean)
