@@ -39,7 +39,7 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ["Dog observa seu reino com toda a pompa.", "Dog passa a sala em revista. Tudo em ordem.", "Em silêncio. Majestosa. De olho."],
+    observe: ["A Dog faz a vistoria do reino. O sofá continua no lugar.", "Dog passa a sala em revista. Tudo em ordem.", "Em silêncio. Majestosa. De olho."],
     loaf: ["Dog virou um pãozinho.", "Um pãozinho perfeito. Nota dez."],
     nap: ["Hora da soneca. Não perturbe.", "Dog se enrola para uma soneca bem merecida."],
     wake: ["Uma boa espreguiçada. Soneca concluída.", "Ela acorda e se espreguiça de ponta a ponta."],
@@ -60,7 +60,7 @@
     afterZoom: ["E de repente, paz outra vez.", "Faz de conta que nada aconteceu."],
     flop: ["Barriga para cima. É cilada.", "Ela se joga de barriga para cima. Não caia nessa."],
     blep: ["Linguinha.", "A linguinha deu as caras. Bleh."],
-    laptop: ["Tomou posse do notebook. asdfjjjjkl;;;;", "Seu teclado agora pertence à Dog."],
+    laptop: ["Tomou posse do notebook. asdfjjjjkl;;;;", "Seu teclado acaba de ganhar uma dona."],
     sparkleSpot: ["Uma bolinha brilhante! Olhos no alvo.", "Alguma coisa brilhante apareceu…"],
     pounce: ["Bote!", "Peguei!"],
     chase: ["Escapou! Começou a perseguição!"],
@@ -80,12 +80,12 @@
     bagOut: ["Ela sai, majestosa."],
     box: ["Uma caixa! Claro que ela vai entrar."],
     boxIn: ["Se cabe, ela senta.", "A caixa agora é dela."],
-    dinner: ["O jantar está servido!"],
+    dinner: ["O jantar chegou. Até que enfim."],
     crunch: ["Croc. Croc. CROC.", "Nunca se ouviu uma mastigação tão alta e tão feliz."],
     gravy: ["Lambendo até a última gota de molho."],
     pet: ["Rrrrr…", "Ela se aconchega para receber carinho. E ronrona.", "Ronronadas suaves e piscadas lentas."],
     petSleep: ["Ela abre um olho, pisca devagar e volta a dormir."],
-    swat: ["Um carinho a mais. Patada!"],
+    swat: ["Acabou a cota de carinho. Patada!"],
     swatAfter: ["Ela precisa de um minuto. Dê espaço."]
   };
 

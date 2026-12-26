@@ -39,7 +39,7 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ["Dog osserva il suo regno con aria regale.", "Dog passa in rassegna la stanza. Tutto in ordine.", "In silenzio. Con maestà. Osserva."],
+    observe: ["Dog passa in rassegna il suo regno. Il divano è al suo posto.", "Dog passa in rassegna la stanza. Tutto in ordine.", "In silenzio. Con maestà. Osserva."],
     loaf: ["Dog è diventata una pagnotta.", "Una pagnotta perfetta. Dieci su dieci."],
     nap: ["Ora del pisolino. Non disturbare.", "Dog si raggomitola per un pisolino più che meritato."],
     wake: ["Una bella stiracchiata. Pisolino concluso.", "Si sveglia e si stiracchia dalla punta delle zampe alla coda."],
@@ -60,7 +60,7 @@
     afterZoom: ["E in un attimo, di nuovo la calma.", "Fa finta che non sia successo niente."],
     flop: ["Pancia all’aria. È una trappola.", "Si butta pancia all’aria. Non fidarti."],
     blep: ["Linguetta.", "Spunta una linguetta. Bleh."],
-    laptop: ["Requisisce il portatile. asdfjjjjkl;;;;", "La tastiera adesso appartiene a Dog."],
+    laptop: ["Requisisce il portatile. asdfjjjjkl;;;;", "La tastiera ha appena cambiato padrona."],
     sparkleSpot: ["Una pallina luccicante! Occhi puntati.", "Spunta qualcosa che brilla…"],
     pounce: ["All’attacco!", "Presa!"],
     chase: ["Scappa! Via all’inseguimento!"],
@@ -80,12 +80,12 @@
     bagOut: ["Riemerge, maestosa."],
     box: ["Una scatola! Resistere è impossibile."],
     boxIn: ["Se ci sta, ci si accuccia.", "La scatola ormai è sua."],
-    dinner: ["La cena è servita!"],
+    dinner: ["La cena è servita. Finalmente."],
     crunch: ["Croc. Croc. CROC.", "Sgranocchia più forte e più felice che mai."],
     gravy: ["Si lecca anche l’ultima goccia di sughetto."],
     pet: ["Frrr…", "Si avvicina per farsi accarezzare. Fa le fusa.", "Fusa leggere e occhi che si chiudono piano."],
     petSleep: ["Apre un occhio, lo richiude piano e torna a dormire."],
-    swat: ["Una carezza di troppo. Zampata!"],
+    swat: ["Limite di carezze superato. Zampata!"],
     swatAfter: ["Le serve un momento. Lasciale spazio."]
   };
 

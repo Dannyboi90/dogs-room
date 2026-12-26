@@ -39,7 +39,7 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ["Dog contemple son royaume avec majesté.", "Dog inspecte la pièce. Tout est en ordre.", "En silence. Majestueusement. Elle surveille."],
+    observe: ["Dog inspecte son royaume. Le canapé est à sa place.", "Dog inspecte la pièce. Tout est en ordre.", "En silence. Majestueusement. Elle surveille."],
     loaf: ["Dog s’est transformée en petit pain.", "Un petit pain impeccable. Dix sur dix."],
     nap: ["C’est l’heure de la sieste. Ne pas déranger.", "Dog se roule en boule pour une sieste bien méritée."],
     wake: ["Un grand étirement. Sieste terminée.", "Elle se réveille et s’étire de tout son long."],
@@ -60,7 +60,7 @@
     afterZoom: ["Et d’un coup, le calme revient.", "Elle fait comme si de rien n’était."],
     flop: ["Ventre en l’air. C’est un piège.", "Elle se laisse tomber. Ne vous fiez pas à ce ventre."],
     blep: ["Tirage de langue.", "Un petit bout de langue apparaît. Blep."],
-    laptop: ["Elle réquisitionne l’ordinateur. asdfjjjjkl;;;;", "Votre clavier appartient désormais à Dog."],
+    laptop: ["Elle réquisitionne l’ordinateur. asdfjjjjkl;;;;", "Votre clavier vient de changer de propriétaire."],
     sparkleSpot: ["Une balle scintillante ! Elle ne la quitte pas des yeux.", "Une chose brillante apparaît…"],
     pounce: ["À l’attaque !", "Je t’ai eue !"],
     chase: ["Elle s’échappe ! La poursuite est lancée !"],
@@ -80,12 +80,12 @@
     bagOut: ["Elle en ressort, majestueuse."],
     box: ["Un carton ! Il faut bien qu’elle y aille."],
     boxIn: ["Si ça rentre, elle s’y installe.", "Le carton est à elle, maintenant."],
-    dinner: ["À table !"],
+    dinner: ["Le dîner est servi. Enfin."],
     crunch: ["Croc. Croc. CROC.", "Elle croque fort. Et avec quel bonheur."],
     gravy: ["Elle lèche jusqu’à la dernière goutte de sauce."],
     pet: ["Rrrrronron…", "Elle se presse contre votre main. Ça ronronne.", "Ronrons tout doux et clignements lents."],
     petSleep: ["Elle entrouvre un œil, cligne lentement et se rendort."],
-    swat: ["La caresse de trop. Pan !"],
+    swat: ["Quota de caresses dépassé. Coup de patte !"],
     swatAfter: ["Il lui faut une minute. Respectez son espace."]
   };
 

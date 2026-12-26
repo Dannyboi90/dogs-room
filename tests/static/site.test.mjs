@@ -133,30 +133,32 @@ test('reviewed localized game copy keeps the intended meaning', async () => {
 
 test('404 localization keeps the approved canonical copy', async () => {
   const script = await read('js/404.js');
-  const requiredCopy = [
-    'Page not found | catnamed.dog',
-    'This page wandered off.',
-    'الصفحة ما لقيناها | catnamed.dog',
-    'هالصفحة سرحت.',
-    'Stránka nenalezena | catnamed.dog',
-    'Tahle stránka se zatoulala.',
-    'Página no encontrada | catnamed.dog',
-    'Esta página se ha escapado.',
-    'Page introuvable | catnamed.dog',
-    'Cette page a filé.',
-    'पन्ना नहीं मिला | catnamed.dog',
-    'यह पन्ना कहीं चला गया।',
-    'Pagina non trovata | catnamed.dog',
-    'Questa pagina se n’è andata in giro.',
-    'Página não encontrada | catnamed.dog',
-    'Esta página saiu por aí.',
-    'Страница не найдена | catnamed.dog',
-    'Эта страница куда-то ушла.',
-    'صفحہ نہیں ملا | catnamed.dog',
-    'یہ صفحہ کہیں نکل گیا ہے۔'
-  ];
-  for (const copy of requiredCopy) assert.ok(script.includes(copy), copy);
-  assert.match(script, /code === 'ar' \|\| code === 'ur' \? 'rtl' : 'ltr'/);
+  const verdicts = {
+  "ar": "دورت تحت دوغ؟",
+  "en": "Has anyone checked under Dog?",
+  "fr": "Vous avez regardé sous Dog ?",
+  "es": "¿Has mirado debajo de Dog?",
+  "it": "Hai guardato sotto Dog?",
+  "cs": "Už jste se podívali pod kočku?",
+  "hi": "ये पन्ना टहलने निकल गया।",
+  "ur": "یہ صفحہ سیر کو نکل گیا ہے۔",
+  "ru": "Страница ушла гулять.",
+  "pt": "Já olhou embaixo da Dog?",
+  "de": "Diese Seite ist uns entwischt.",
+  "tr": "Bu sayfa gezmeye çıkmış.",
+  "fa": "این صفحه سر به هوا شده.",
+  "zh-hans": "这页溜走了。",
+  "zh-hant": "這一頁溜走了。",
+  "ja": "このページ、どこかにお散歩中です。",
+  "ko": "이 페이지가 마실 나갔어요.",
+  "la": "Num sub fele quaesivisti?",
+  "tok": "sina lukin ala lukin lon anpa pi soweli To?",
+  "eo": "Ĉu vi serĉis sub Dog?"
+};
+  assert.equal(Object.keys(verdicts).length,20);
+  for(const locale of locales) assert.ok(script.includes(locale.notFound + ' | catnamed.dog'));
+  for(const line of Object.values(verdicts)) assert.ok(script.includes(line),line);
+  assert.match(script, /code === 'ar' \|\| code === 'ur' \|\| code === 'fa' \? 'rtl' : 'ltr'/);
 });
 
 test('404 chrome strings exactly match each Room locale page', async () => {

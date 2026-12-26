@@ -39,8 +39,8 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ['Dog is regally observing her kingdom.', 'Dog surveys the room. Everything is in order.', 'Quietly. Majestically. Watching.'],
-    loaf: ['Dog has become a loaf.', 'A perfect loaf. Ten out of ten.'],
+    observe: ['Dog is regally observing her kingdom.', 'Dog has checked the room. Everything is hers.', 'Quietly. Majestically. Watching.'],
+    loaf: ['Four paws have vanished. One loaf remains.', 'A perfect loaf. Ten out of ten.'],
     nap: ['Nap time. Do not disturb.', 'Dog curls up for a well-earned nap.'],
     wake: ['A big stretch. Nap complete.', 'She wakes and stretches every inch.'],
     tv: ['Dog is watching the singer and the lights.', 'Front row seat for the oud.', 'She is enjoying the show.'],
@@ -83,7 +83,7 @@
     dinner: ['Dinner is served!'],
     crunch: ['Crunch. Crunch. CRUNCH.', 'The loudest, happiest crunching.'],
     gravy: ['Licking off every bit of gravy.'],
-    pet: ['Purrrrr...', 'She leans into the pets. Purring.', 'Soft purrs and slow blinks.'],
+    pet: ['Purrrrr...', 'She leans into your hand and purrs.', 'Soft purrs and slow blinks.'],
     petSleep: ['She opens one eye, slow blinks, and goes back to sleep.'],
     swat: ['One pet too many. Swat!'],
     swatAfter: ['She needs a minute. Respect her space.']

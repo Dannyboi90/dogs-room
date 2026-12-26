@@ -39,7 +39,7 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ["Dog královsky přehlíží své království.", "Dog si prohlíží pokoj. Všechno je v pořádku.", "Tiše. Majestátně. Pozoruje."],
+    observe: ["Dog obhlíží své království. Pohovka je na svém místě.", "Dog si prohlíží pokoj. Všechno je v pořádku.", "Tiše. Majestátně. Pozoruje."],
     loaf: ["Dog se proměnila v bochníček.", "Dokonalý bochníček. Deset z deseti."],
     nap: ["Čas na šlofíka. Nerušit.", "Dog se stočí do klubíčka na zaslouženého šlofíka."],
     wake: ["Pořádné protažení. Šlofík u konce.", "Probouzí se a protahuje od hlavy až k ocasu."],
@@ -60,7 +60,7 @@
     afterZoom: ["A jako mávnutím tlapky je zase klid.", "Dělá, že se vůbec nic nestalo."],
     flop: ["Břicho vzhůru. Je to past.", "Převalila se. Bříšku nevěřte."],
     blep: ["Jazýček venku.", "Vykoukne špička jazyka. Jen tak."],
-    laptop: ["Zabrala notebook. asdfjjjjkl;;;;", "Klávesnice odteď patří Dog."],
+    laptop: ["Zabrala notebook. asdfjjjjkl;;;;", "Vaše klávesnice má novou majitelku."],
     sparkleSpot: ["Třpytivý míček! Už z něj nespustí oči.", "Něco se zablýsklo…"],
     pounce: ["Výpad!", "Mám tě!"],
     chase: ["Utíká! Za ním!"],
@@ -80,12 +80,12 @@
     bagOut: ["Vynořuje se. Majestátně."],
     box: ["Krabice! No samozřejmě, že do ní musí vlézt."],
     boxIn: ["Vejde se? Sedne si.", "Krabice je teď její."],
-    dinner: ["Večeře se podává!"],
+    dinner: ["Večeře se podává. Konečně."],
     crunch: ["Křup. Křup. KŘUP.", "Křupe nahlas a nesmírně spokojeně."],
     gravy: ["Vylizuje omáčku do poslední kapky."],
     pet: ["Vrrrrr…", "Přitiskne se k ruce, která ji hladí, a přede.", "Tiché předení a pomalé mrkání."],
     petSleep: ["Otevře jedno oko, pomalu mrkne a spí dál."],
-    swat: ["O jedno pohlazení víc, než měla v plánu. Švih!"],
+    swat: ["Limit pohlazení překročen. Už letí tlapka!"],
     swatAfter: ["Potřebuje chvilku. Dopřejte jí klid."]
   };
 

@@ -201,8 +201,8 @@ test('localized 404 routes retain status, copy, direction, and return links', as
     "Skip to Dog's Room",
     'catnamed.dog home',
     'Page not found',
-    'This page wandered off.',
-    'Dog is probably sitting on it. The address may be mistyped, or the page may have moved.',
+    'Has anyone checked under Dog?',
+    'She may be sitting on this page. Check the address or head home while we wait for her to move.',
     'Back to the homepage',
     'Meet Dog',
     "Dog's Room",
@@ -232,7 +232,17 @@ test('localized 404 routes retain status, copy, direction, and return links', as
     }
   }
 
-  const response = await page.goto('/de/unknown-room-page');
+  // Check all additional readings, including RTL Persian, and keep an unknown-language fallback.
+  for (const [code, info] of Object.entries({"de":["de","Seite nicht gefunden"],"tr":["tr","Sayfa bulunamadı"],"fa":["fa","صفحه پیدا نشد"],"zh-hans":["zh-Hans","找不到页面"],"zh-hant":["zh-Hant","找不到網頁"],"ja":["ja","ページが見つかりません"],"ko":["ko","페이지를 찾을 수 없어요"],"la":["la","Pagina non inventa"],"tok":["tok","lipu li weka"],"eo":["eo","Paĝo ne trovita"]})) {
+    const response = await page.goto('/' + code + '/unknown-room-page');
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', info[0]);
+    await expect(page.locator('html')).toHaveAttribute('dir',code==='fa'?'rtl':'ltr');
+    await expect(page.locator('#not-found-heading')).toHaveText(info[1]);
+    await expect(page.locator('#not-found-room')).toHaveAttribute('href','https://room.catnamed.dog/?reading='+info[0]);
+    await expect(page.locator('#not-found-home')).toHaveAttribute('href','https://catnamed.dog/'+code+'/');
+  }
+  const response = await page.goto('/zz/unknown-room-page');
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#not-found-heading')).toHaveText('Page not found');

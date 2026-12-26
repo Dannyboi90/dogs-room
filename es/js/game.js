@@ -39,7 +39,7 @@
   // ---------- Captions ----------
 
   var T = {
-    observe: ["Dog contempla sus dominios con toda la pompa.", "Dog pasa revista al salón. Todo en orden.", "Callada. Majestuosa. Vigilando."],
+    observe: ["Dog pasa revista a sus dominios. El sofá sigue en su sitio.", "Dog pasa revista al salón. Todo en orden.", "Callada. Majestuosa. Vigilando."],
     loaf: ["Dog se ha convertido en un panecillo.", "Un panecillo perfecto. Diez de diez."],
     nap: ["Hora de la siesta. No molestar.", "Dog se hace un ovillo. La siesta se la ha ganado."],
     wake: ["Un buen estirón. Siesta terminada.", "Se despierta y se estira de punta a punta."],
@@ -60,7 +60,7 @@
     afterZoom: ["Y en un abrir y cerrar de ojos, vuelve la calma.", "Hace como si no hubiera pasado nada."],
     flop: ["Panza arriba. Es una trampa.", "Se tumba boca arriba. No te fíes de esa barriga."],
     blep: ["Lengüica fuera.", "Asoma una lengüica. Y se queda ahí."],
-    laptop: ["El portátil es suyo. asdfjjjjkl;;;;", "Tu teclado ahora es de Dog."],
+    laptop: ["El portátil es suyo. asdfjjjjkl;;;;", "Dog ha tomado el mando. Y el teclado."],
     sparkleSpot: ["¡Una pelota brillante! No le quita ojo.", "Aparece algo que brilla…"],
     pounce: ["¡Al ataque!", "¡Te pillé!"],
     chase: ["¡Se escapa! ¡A por ella!"],
@@ -80,12 +80,12 @@
     bagOut: ["Sale, majestuosa."],
     box: ["¡Una caja! Claro que se va a meter."],
     boxIn: ["Si cabe, se sienta.", "La caja ya es suya."],
-    dinner: ["¡La cena está servida!"],
+    dinner: ["¡La cena! Ya era hora."],
     crunch: ["Cras. Cras. CRAS.", "Come haciendo todo el ruido del mundo. Está encantada."],
     gravy: ["No deja ni una gota de salsa."],
     pet: ["Rrrrrr…", "Se arrima para que la acaricies. Y ronronea.", "Ronroneos suaves y parpadeos lentos."],
     petSleep: ["Abre un ojo, parpadea despacico y vuelve a dormirse."],
-    swat: ["Una caricia de más. ¡Zarpazo!"],
+    swat: ["Se acabó el turno de caricias. ¡Zarpazo!"],
     swatAfter: ["Dale un minuto. Necesita su espacio."]
   };
 
