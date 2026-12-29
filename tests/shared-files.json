@@ -5,6 +5,7 @@
     "paw/play.js": "b501a34e2989006f22231e5dcd68ea9edbe219b7b44d84f5386f668bf6e961bb",
     "paw/play.css": "1f5908016bb8afd159e5657d2ec196db401d2687ed2e79cafe4c9b4ab345cfe2",
     "site-chrome/site-chrome.css": "8ac3dcdb29b1d1785213463e068ad97bd4b10ce4539d28449da6560267a55e94",
-    "site-chrome/snippet.html": "b9de7df1e74722684110c600b8c43df6454dcb539930cfb4a0fc0c77d41b0aba"
+    "site-chrome/snippet.html": "eece285c3ec590ab10e07651ae12d3d96e3d6e95eac07ddb0111a0ffefe6626d",
+    "site-chrome/menu.json": "8a269a2d67acec452f4884547afd6ca097dcaa25c44c2da8e57110661c90ff65"
   }
 }
