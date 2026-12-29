@@ -431,4 +431,7 @@ test("the page keeps the reader's place when the companions arrive", async ({ pa
   await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
   // The header above can change height by a line. Losing the place would move the text by 300.
   expect(Math.abs(await place() - before)).toBeLessThanOrEqual(60);
+  // The page scrolls inside the companions' frame. If the window behind it can scroll too, half the screen goes blank.
+  expect(await page.evaluate(() => { scrollTo(0, 400); return { window: scrollY, sticksOut: document.documentElement.scrollHeight > innerHeight + 1 }; }))
+    .toEqual({ window: 0, sticksOut: false });
 });
