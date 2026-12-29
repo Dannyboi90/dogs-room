@@ -414,3 +414,21 @@ test('@a11y reflow avoids horizontal overflow', async ({ page }) => {
     }
   }
 });
+
+test("the page keeps the reader's place when the companions arrive", async ({ page }) => {
+  let arrive;
+  const held = new Promise((resolve) => { arrive = resolve; });
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.route('**/paw/play.js*', async (route) => { await held; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await page.waitForFunction(() => document.body && document.documentElement.scrollHeight > innerHeight + 350);
+  await page.waitForTimeout(500);
+  const place = () => page.evaluate(() => document.querySelector('main').getBoundingClientRect().top);
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  await page.waitForFunction(() => scrollY > 250);
+  const before = await place();
+  arrive();
+  await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
+  // The header above can change height by a line. Losing the place would move the text by 300.
+  expect(Math.abs(await place() - before)).toBeLessThanOrEqual(60);
+});
