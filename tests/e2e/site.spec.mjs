@@ -414,3 +414,18 @@ test('@a11y reflow avoids horizontal overflow', async ({ page }) => {
     }
   }
 });
+
+test("the page keeps the reader's place when the companions arrive", async ({ page }) => {
+  let arrive;
+  const held = new Promise((resolve) => { arrive = resolve; });
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.route('**/paw/play.js*', async (route) => { await held; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await page.waitForFunction(() => document.body && document.documentElement.scrollHeight > innerHeight + 350);
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  await page.waitForFunction(() => scrollY > 250);
+  arrive();
+  await page.waitForFunction(() => document.querySelector('#paw-stage') && document.readyState === 'complete');
+  const place = await page.evaluate(() => Math.max(scrollY, document.body.scrollTop));
+  expect(Math.abs(place - 300)).toBeLessThanOrEqual(30);
+});
